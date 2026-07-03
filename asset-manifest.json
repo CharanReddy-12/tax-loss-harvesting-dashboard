@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/tax-loss-harvesting-dashboard/static/css/main.36b305e8.css",
+    "main.js": "/tax-loss-harvesting-dashboard/static/js/main.72c55ac9.js",
+    "index.html": "/tax-loss-harvesting-dashboard/index.html",
+    "main.36b305e8.css.map": "/tax-loss-harvesting-dashboard/static/css/main.36b305e8.css.map",
+    "main.72c55ac9.js.map": "/tax-loss-harvesting-dashboard/static/js/main.72c55ac9.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.36b305e8.css",
+    "static/js/main.72c55ac9.js"
+  ]
+}
