@@ -1,0 +1,219 @@
+.summary-card {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  padding: 26px 26px 22px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+  isolation: isolate;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+}
+
+.summary-card--dark {
+  background: linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-navy-900) 100%);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-on-dark);
+}
+
+.summary-card--dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px 220px at 100% 0%, rgba(96, 165, 250, 0.16), transparent 60%);
+}
+
+.summary-card--gradient {
+  background: linear-gradient(155deg, #3b82f6 0%, #2563eb 45%, #1e40af 100%);
+  box-shadow: var(--shadow-primary);
+  color: #ffffff;
+}
+
+.summary-card--gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(360px 200px at 0% 100%, rgba(255, 255, 255, 0.14), transparent 60%);
+}
+
+/* Header */
+.summary-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.summary-card__eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.summary-card__title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.summary-card__badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+/* Blocks */
+.summary-card__blocks {
+  display: flex;
+  gap: 20px;
+}
+
+.gain-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.gain-block__title {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.68;
+  margin-bottom: 10px;
+}
+
+.summary-card__divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  align-self: stretch;
+}
+
+.stat-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13.5px;
+}
+
+.stat-row__label {
+  opacity: 0.65;
+}
+
+.stat-row__value {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.stat-row__value--positive {
+  color: #4ade80;
+}
+
+.stat-row__value--negative {
+  color: #fca5a5;
+}
+
+.summary-card--gradient .stat-row__value--positive {
+  color: #bbf7d0;
+}
+
+.summary-card--gradient .stat-row__value--negative {
+  color: #fecaca;
+}
+
+/* Total */
+.summary-card__total {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-card__total-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.summary-card__total-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.summary-card__total-value--pos {
+  color: #ffffff;
+}
+
+.summary-card__total-value--neg {
+  color: #fecaca;
+}
+
+/* Savings banner */
+.summary-card__savings {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #065f2e;
+  background: #d1fae5;
+  border: 1px solid #6ee7b7;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  animation: savings-in 0.35s var(--ease-out);
+}
+
+.summary-card__savings-icon {
+  font-size: 15px;
+}
+
+@keyframes savings-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.fade-value {
+  display: inline-block;
+  animation: fade-update 0.4s var(--ease-out);
+}
+
+@keyframes fade-update {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .summary-card__blocks {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .summary-card__divider {
+    display: none;
+  }
+}
