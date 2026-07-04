@@ -2,7 +2,7 @@
   "name": "tax-loss-harvesting-dashboard",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://Charanreddy-12.github.io/tax-loss-harvesting-dashboard",
+  "homepage": "https://CharanReddy-12.github.io/tax-loss-harvesting-dashboard",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
